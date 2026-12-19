@@ -11,6 +11,11 @@ on:
 permissions:
   contents: write
 
+# 同時に2つ走らないようにする(push と手動実行が重なると、push が競合する)
+concurrency:
+  group: update-profile
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -28,5 +33,10 @@ jobs:
           git add -A
           if ! git diff --cached --quiet; then
             git commit -m "chore: update stats"
-            git push
+            # 実行中にリモートが進んでいても取り込んでから push する(3 回まで)
+            for i in 1 2 3; do
+              git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && exit 0
+              sleep 3
+            done
+            exit 1
           fi
