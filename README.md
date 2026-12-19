@@ -21,6 +21,9 @@
 ### Recent pull requests
 
 <!--PRS:START-->
+- https://github.com/maDU59/OptimisedBlockEntities/pull/109
+- https://github.com/henkelmax/peek/pull/71
+- https://github.com/Exopandora/ShoulderSurfing/pull/512
 - https://github.com/NVIDIAGameWorks/rtx-remix-minecraft/pull/164
 - https://github.com/imCinq/pure-metal/pull/24
 - https://github.com/NVIDIAGameWorks/rtx-remix-minecraft/pull/163
