@@ -129,7 +129,7 @@ THEMES = {
                   ramp=["#0c4fb0", "#1d6fe0", "#3b8fe8", "#6aaaf0", "#98c4f5", "#c0daf9", "#dbe9fc"]),
 }
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI','Inter','Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif"
-W, H = 1000, 310
+W, H = 1000, 160
 
 
 def esc(s):
@@ -154,10 +154,10 @@ def frame(t, body, label):
 
 
 def head(t, label, right=""):
-    s = (f'<rect x="40" y="38" width="6" height="6" fill="{t["accent"]}"/>'
-         f'<text x="56" y="45" class="k">{esc(label.upper())}</text>')
+    s = (f'<rect x="40" y="36" width="6" height="6" fill="{t["accent"]}"/>'
+         f'<text x="56" y="43" class="k">{esc(label.upper())}</text>')
     if right:
-        s += f'<text x="{W-40}" y="45" text-anchor="end" class="f" font-size="12">{esc(right)}</text>'
+        s += f'<text x="{W-40}" y="43" text-anchor="end" class="f" font-size="12">{esc(right)}</text>'
     return s
 
 
@@ -181,7 +181,7 @@ def blocks(t, x0, y0, seed):
     """右側の飾り: ブロックを積んだようなドット絵"""
     import random
     rnd = random.Random(seed)
-    s, cols, rows, size, gap = [], 14, 8, 15, 3
+    s, cols, rows, size, gap = [], 16, 6, 11, 3
     for c in range(cols):
         height = max(1, min(rows, int(rows * (0.2 + 0.8 * (c / (cols - 1)) ** 1.3) + rnd.randint(-1, 1))))
         for r in range(height):
@@ -193,12 +193,12 @@ def blocks(t, x0, y0, seed):
 
 
 def hero_svg(d, t):
-    bw = 14 * 18 - 3
+    bw = 16 * 14 - 3
     body = (head(t, "Profile", f"github.com/{d['login']}")
-            + f'<text x="38" y="172" class="n" font-size="64">{esc(d["name"])}</text>'
-            + f'<text x="40" y="214" class="m" font-size="18">Minecraft mod &amp; plugin developer</text>'
-            + f'<text x="40" y="242" class="f" font-size="14">Fabric  ·  Paper  ·  Forge  —  since {esc(d["since"])}</text>'
-            + blocks(t, W - 40 - bw, 118, d["login"]))
+            + f'<text x="38" y="94" class="n" font-size="42">{esc(d["name"])}</text>'
+            + f'<text x="40" y="118" class="m" font-size="15">Minecraft mod &amp; plugin developer</text>'
+            + f'<text x="40" y="138" class="f" font-size="12">Fabric  ·  Paper  ·  Forge  —  since {esc(d["since"])}</text>'
+            + blocks(t, W - 40 - bw, 70, d["login"]))
     return frame(t, body, f'{d["name"]} profile')
 
 
@@ -207,44 +207,42 @@ def stats_svg(d, t):
     items = [("Repositories", fmt(d["repos"])), ("Stars", fmt(d["stars"])), ("Commits", fmt(d["commits"])),
              ("Pull requests", fmt(d["prs"])), ("Merged OSS", fmt(d["merged"])), ("Streak", f"{cur}d")]
     colw = (W - 80) / len(items)
-    out = [head(t, "GitHub", "last 12 months · public")]
+    out = [head(t, "GitHub", f"last 12 months · longest streak {best}d · open OSS PRs {d['open']}")]
     for i, (label, val) in enumerate(items):
         x = 40 + i * colw
         if i:
-            out.append(f'<line x1="{x:.1f}" y1="130" x2="{x:.1f}" y2="226" stroke="{t["line"]}"/>')
-        px = x + (0 if i == 0 else 24)
-        out.append(f'<text x="{px:.1f}" y="190" class="n" font-size="46">{esc(val)}</text>'
-                   f'<text x="{px:.1f}" y="218" class="m" font-size="13.5">{esc(label)}</text>')
-    out.append(f'<text x="{W-40}" y="272" text-anchor="end" class="f" font-size="12">longest streak {best} days  ·  open OSS PRs {d["open"]}</text>')
+            out.append(f'<line x1="{x:.1f}" y1="78" x2="{x:.1f}" y2="136" stroke="{t["line"]}"/>')
+        px = x + (0 if i == 0 else 22)
+        out.append(f'<text x="{px:.1f}" y="112" class="n" font-size="38">{esc(val)}</text>'
+                   f'<text x="{px:.1f}" y="134" class="m" font-size="12.5">{esc(label)}</text>')
     return frame(t, "".join(out), "GitHub stats")
 
 
 def languages_svg(d, t):
     langs = sorted(d["languages"].items(), key=lambda kv: -kv[1]["size"])
     total = sum(v["size"] for _, v in langs) or 1
-    rows = [(n, v["size"]) for n, v in langs[:7]]
-    rest = sum(v["size"] for _, v in langs[7:])
+    rows = [(n, v["size"]) for n, v in langs[:6]]
+    rest = sum(v["size"] for _, v in langs[6:])
     if rest:
-        rows = rows[:6] + [("Other", sum(s for _, s in rows[6:]) + rest)]
+        rows.append(("Other", rest))
     if not rows:
         rows = [("—", 1)]
     cols_c = [t["ramp"][min(i, len(t["ramp"]) - 1)] for i in range(len(rows))]
-    bar_y, bar_h, bw = 96, 14, W - 80
+    bar_y, bar_h, bw = 64, 10, W - 80
     out = [head(t, "Languages", "share of code · public repositories"),
-           f'<clipPath id="bar"><rect x="40" y="{bar_y}" width="{bw}" height="{bar_h}" rx="7"/></clipPath><g clip-path="url(#bar)">']
+           f'<clipPath id="bar"><rect x="40" y="{bar_y}" width="{bw}" height="{bar_h}" rx="5"/></clipPath><g clip-path="url(#bar)">']
     x = 40.0
-    for (n, s), c in zip(rows, cols_c):
-        w = bw * s / total
+    for (n, s_), c in zip(rows, cols_c):
+        w = bw * s_ / total
         out.append(f'<rect x="{x:.1f}" y="{bar_y}" width="{w+0.6:.1f}" height="{bar_h}" fill="{c}"/>')
         x += w
     out.append("</g>")
-    colw = bw / 4
-    for i, ((n, s), c) in enumerate(zip(rows, cols_c)):
-        cx = 40 + (i % 4) * colw
-        cy = 190 + (i // 4) * 78
-        out.append(f'<rect x="{cx:.1f}" y="{cy-34}" width="3" height="48" rx="1.5" fill="{c}"/>'
-                   f'<text x="{cx+16:.1f}" y="{cy-6}" class="n" font-size="32">{100*s/total:.1f}<tspan font-size="16" class="m" font-weight="400">%</tspan></text>'
-                   f'<text x="{cx+16:.1f}" y="{cy+14}" class="m" font-size="13.5">{esc(n)}</text>')
+    colw = bw / 7
+    for i, ((n, s_), c) in enumerate(zip(rows, cols_c)):
+        cx = 40 + i * colw
+        out.append(f'<rect x="{cx:.1f}" y="{98}" width="3" height="42" rx="1.5" fill="{c}"/>'
+                   f'<text x="{cx+14:.1f}" y="120" class="n" font-size="24">{100*s_/total:.1f}<tspan font-size="13" class="m" font-weight="400">%</tspan></text>'
+                   f'<text x="{cx+14:.1f}" y="138" class="m" font-size="12.5">{esc(n)}</text>')
     return frame(t, "".join(out), "Top languages")
 
 
@@ -254,10 +252,10 @@ def activity_svg(d, t):
     pad = (first.weekday() + 1) % 7
     cells = [None] * pad + days
     cols = (len(cells) + 6) // 7
-    size, gap = 13, 4
+    size, gap = 9, 3
     gw = cols * (size + gap) - gap
-    left = (W - gw) // 2
-    topy = 156
+    left = W - 40 - gw
+    topy = 68
     vals = sorted(n for _, n in days if n > 0)
     q = [vals[min(len(vals) - 1, int(len(vals) * p))] for p in (.25, .5, .75)] if vals else [1, 2, 3]
 
@@ -266,12 +264,9 @@ def activity_svg(d, t):
 
     cur, best = streaks(days)
     out = [head(t, "Activity", "last 52 weeks"),
-           f'<text x="40" y="98" class="n" font-size="38">{fmt(d["contributions"])}'
-           f'<tspan class="m" font-size="14" font-weight="400" letter-spacing="0">  contributions</tspan></text>',
-           f'<text x="{W-40}" y="96" text-anchor="end" class="n" font-size="22">{cur}<tspan class="m" font-size="13" font-weight="400"> d</tspan>'
-           f'<tspan class="m" font-size="12" font-weight="400" letter-spacing="0">  current</tspan></text>',
-           f'<text x="{W-200}" y="96" text-anchor="end" class="n" font-size="22">{best}<tspan class="m" font-size="13" font-weight="400"> d</tspan>'
-           f'<tspan class="m" font-size="12" font-weight="400" letter-spacing="0">  longest</tspan></text>']
+           f'<text x="40" y="100" class="n" font-size="38">{fmt(d["contributions"])}</text>'
+           f'<text x="40" y="118" class="m" font-size="12.5">contributions</text>',
+           f'<text x="40" y="142" class="f" font-size="12">streak {cur}d  ·  longest {best}d</text>']
     seen = set()
     for i, c in enumerate(cells):
         if c is None:
@@ -280,16 +275,10 @@ def activity_svg(d, t):
         x = left + col * (size + gap)
         y = topy + row * (size + gap)
         date, n = c
-        out.append(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="2.5" fill="{t["cells"][level(n)]}"><title>{date}: {n}</title></rect>')
-        if date[8:10] <= "07" and date[:7] not in seen and row == 0:
+        out.append(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="2" fill="{t["cells"][level(n)]}"><title>{date}: {n}</title></rect>')
+        if date[8:10] <= "07" and date[:7] not in seen and row == 0 and x < W - 80:
             seen.add(date[:7])
-            out.append(f'<text x="{x}" y="{topy-10}" class="f" font-size="11">{dt.date.fromisoformat(date).strftime("%b")}</text>')
-    ly = topy + 7 * (size + gap) + 10
-    lx = left + gw - (5 * (size + 3) + 62)
-    out.append(f'<text x="{lx}" y="{ly+10}" class="f" font-size="11">Less</text>')
-    for i in range(5):
-        out.append(f'<rect x="{lx+30+i*(size+3)}" y="{ly}" width="{size}" height="{size}" rx="2.5" fill="{t["cells"][i]}"/>')
-    out.append(f'<text x="{lx+30+5*(size+3)+4}" y="{ly+10}" class="f" font-size="11">More</text>')
+            out.append(f'<text x="{x}" y="{topy-6}" class="f" font-size="10">{dt.date.fromisoformat(date).strftime("%b")}</text>')
     return frame(t, "".join(out), "Contribution activity")
 
 
