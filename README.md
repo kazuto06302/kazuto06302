@@ -21,6 +21,9 @@
 ### Recent pull requests
 
 <!--PRS:START-->
+- https://github.com/AcademyCraft-Dev-Team/AcademyCraft-Reborn/pull/12
+- https://github.com/Traben-0/Entity_Texture_Features/pull/528
+- https://github.com/Sollace/Unicopia/pull/653
 - https://github.com/maDU59/OptimisedBlockEntities/pull/109
 - https://github.com/henkelmax/peek/pull/71
 - https://github.com/Exopandora/ShoulderSurfing/pull/512
@@ -28,7 +31,4 @@
 - https://github.com/imCinq/pure-metal/pull/24
 - https://github.com/NVIDIAGameWorks/rtx-remix-minecraft/pull/163
 - https://github.com/NVIDIAGameWorks/rtx-remix-minecraft/pull/162
-- https://github.com/henkelmax/audio-player/pull/139
-- https://github.com/CheatBreakerNet/Client-API/pull/125
-- https://github.com/LunarClient/ServerMappings/pull/4282
 <!--PRS:END-->
