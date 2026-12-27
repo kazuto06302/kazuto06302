@@ -21,14 +21,14 @@
 ### Recent pull requests
 
 <!--PRS:START-->
+- https://github.com/Atmerek/bits-n-tracks-ce/pull/24
+- https://github.com/hypherionmc/sdlink/pull/244
+- https://github.com/quiqueck/WorldWeaver/pull/43
+- https://github.com/maDU59/FancyWorldAnimations/pull/123
+- https://github.com/Siphalor/amecs/pull/135
+- https://github.com/Siphalor/mouse-wheelie/pull/305
+- https://github.com/TerraformersMC/Traverse/pull/126
+- https://github.com/sskaffy/Realistic-Water/pull/122
 - https://github.com/AcademyCraft-Dev-Team/AcademyCraft-Reborn/pull/12
 - https://github.com/Traben-0/Entity_Texture_Features/pull/528
-- https://github.com/Sollace/Unicopia/pull/653
-- https://github.com/maDU59/OptimisedBlockEntities/pull/109
-- https://github.com/henkelmax/peek/pull/71
-- https://github.com/Exopandora/ShoulderSurfing/pull/512
-- https://github.com/NVIDIAGameWorks/rtx-remix-minecraft/pull/164
-- https://github.com/imCinq/pure-metal/pull/24
-- https://github.com/NVIDIAGameWorks/rtx-remix-minecraft/pull/163
-- https://github.com/NVIDIAGameWorks/rtx-remix-minecraft/pull/162
 <!--PRS:END-->
