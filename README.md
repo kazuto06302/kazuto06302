@@ -21,6 +21,7 @@
 ### Recent pull requests
 
 <!--PRS:START-->
+- https://github.com/KentBrought/100-million-advancements/pull/2
 - https://github.com/Atmerek/bits-n-tracks-ce/pull/24
 - https://github.com/hypherionmc/sdlink/pull/244
 - https://github.com/quiqueck/WorldWeaver/pull/43
@@ -30,5 +31,4 @@
 - https://github.com/TerraformersMC/Traverse/pull/126
 - https://github.com/sskaffy/Realistic-Water/pull/122
 - https://github.com/AcademyCraft-Dev-Team/AcademyCraft-Reborn/pull/12
-- https://github.com/Traben-0/Entity_Texture_Features/pull/528
 <!--PRS:END-->
