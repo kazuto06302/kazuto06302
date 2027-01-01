@@ -21,6 +21,9 @@
 ### Recent pull requests
 
 <!--PRS:START-->
+- https://github.com/Tschipcraft/dynamiclights/pull/116
+- https://github.com/Fourmisain/fallingleaves/pull/86
+- https://github.com/RakambdaOrg/FallingTree/pull/1222
 - https://github.com/KentBrought/100-million-advancements/pull/2
 - https://github.com/Atmerek/bits-n-tracks-ce/pull/24
 - https://github.com/hypherionmc/sdlink/pull/244
@@ -28,7 +31,4 @@
 - https://github.com/maDU59/FancyWorldAnimations/pull/123
 - https://github.com/Siphalor/amecs/pull/135
 - https://github.com/Siphalor/mouse-wheelie/pull/305
-- https://github.com/TerraformersMC/Traverse/pull/126
-- https://github.com/sskaffy/Realistic-Water/pull/122
-- https://github.com/AcademyCraft-Dev-Team/AcademyCraft-Reborn/pull/12
 <!--PRS:END-->
